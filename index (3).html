@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCare Hospital — AI-Powered Cardiology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Fallback fonts via Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style (2).css" />
+</head>
+<body>
+
+  <!-- ── CURSOR ─────────────────────────────────────── -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ── PRELOADER ──────────────────────────────────── -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="pre-heart">
+        <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 85 C50 85 5 52 5 27 C5 14 15 5 27.5 5 C36 5 43.5 9.5 50 17 C56.5 9.5 64 5 72.5 5 C85 5 95 14 95 27 C95 52 50 85 50 85Z" fill="url(#hg)" />
+          <defs>
+            <linearGradient id="hg" x1="5" y1="5" x2="95" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1a6bff"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="pre-ecg">
+        <svg viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline class="ecg-path" points="0,20 50,20 70,20 82,3 94,37 106,6 118,34 130,20 180,20 200,20 212,3 224,37 236,6 248,34 260,20 300,20" stroke="#1a6bff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="pre-text">Initializing AI Systems…</p>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ─────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#lg1)"/>
+            <path d="M20 32C20 32 6 22 6 13C6 9 9.5 6 13.5 6C16.5 6 19 7.8 20 10C21 7.8 23.5 6 26.5 6C30.5 6 34 9 34 13C34 22 20 32 20 32Z" fill="white"/>
+            <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#1a6bff"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span class="logo-text">Nova<strong>Care</strong></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+        <li><a href="#doctors" class="nav-link" data-section="doctors">Our Doctors</a></li>
+        <li><a href="#heart-check" class="nav-link" data-section="heart-check">Heart Check</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost">Log In</a>
+        <a href="#heart-check" class="btn-primary-sm">
+          <span>Check Heart Health</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <!-- Animated background blobs -->
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+      <!-- Floating particles -->
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="hero-badge reveal">
+          <span class="badge-dot"></span>
+          AI-Powered Cardiology Platform
+        </div>
+
+        <h1 class="hero-title reveal reveal-delay-1">
+          Advanced<br/>
+          Healthcare,<br/>
+          <span class="title-gradient">Powered by AI</span>
+        </h1>
+
+        <p class="hero-desc reveal reveal-delay-2">
+          Experience the future of cardiology. Our machine learning model analyzes 13 clinical biomarkers to predict cardiovascular risk — instant, precise, personalized.
+        </p>
+
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#heart-check" class="btn-hero-primary">
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 14.5 3 8.5C3 5.5 5.5 3 8.5 3C10.24 3 11.81 3.89 12 5C12.19 3.89 13.76 3 15.5 3C18.5 3 21 5.5 21 8.5C21 14.5 12 21 12 21Z" fill="currentColor"/></svg>
+            </span>
+            Check Heart Health
+          </a>
+          <a href="#services" class="btn-hero-ghost">
+            Explore Services
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8l7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="trust-row reveal reveal-delay-4">
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 20 20" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>FDA Compliant</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 20 20" fill="none"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>HIPAA Secure</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 20 20" fill="none"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>4.9★ Rated</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right reveal reveal-delay-2">
+        <!-- Floating dashboard card -->
+        <div class="hero-card main-card">
+          <div class="card-header">
+            <div class="card-avatar">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#EFF6FF"/><path d="M20 10C15.58 10 12 13.58 12 18C12 23.5 20 32 20 32C20 32 28 23.5 28 18C28 13.58 24.42 10 20 10Z" fill="url(#hcg)"/><defs><linearGradient id="hcg" x1="12" y1="10" x2="28" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#1a6bff"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs></svg>
+            </div>
+            <div>
+              <div class="card-name">Rahul Sharma</div>
+              <div class="card-sub">Risk Assessment Complete</div>
+            </div>
+            <div class="card-badge-ok">✓ Low Risk</div>
+          </div>
+          <!-- Animated ECG -->
+          <div class="card-ecg">
+            <svg viewBox="0 0 320 60" fill="none" class="ecg-svg">
+              <polyline class="ecg-animated" points="0,30 40,30 60,30 72,8 84,52 96,12 108,48 120,30 160,30 180,30 192,8 204,52 216,12 228,48 240,30 280,30 300,30 312,8 320,20" stroke="url(#ecgg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><linearGradient id="ecgg" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#1a6bff"/><stop offset="0.5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1a6bff"/></linearGradient></defs>
+            </svg>
+          </div>
+          <!-- Vitals row -->
+          <div class="card-vitals">
+            <div class="vital-item">
+              <div class="vital-val" data-target="72">0</div>
+              <div class="vital-lbl">BPM</div>
+            </div>
+            <div class="vital-sep"></div>
+            <div class="vital-item">
+              <div class="vital-val" data-target="120">0</div>
+              <div class="vital-lbl">SBP</div>
+            </div>
+            <div class="vital-sep"></div>
+            <div class="vital-item">
+              <div class="vital-val" data-target="23">0</div>
+              <div class="vital-lbl">Risk%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating mini cards -->
+        <div class="float-card float-card-1">
+          <div class="fc-icon fc-blue">🤖</div>
+          <div>
+            <div class="fc-title">AI Analysis</div>
+            <div class="fc-sub">13 biomarkers</div>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="fc-icon fc-green">❤️</div>
+          <div>
+            <div class="fc-title">24/7 Monitoring</div>
+            <div class="fc-sub">Real-time alerts</div>
+          </div>
+        </div>
+        <div class="float-card float-card-3">
+          <div class="fc-icon fc-cyan">⚡</div>
+          <div>
+            <div class="fc-title">Instant Results</div>
+            <div class="fc-sub">&lt; 500ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── STATS BAND ──────────────────────────────────── -->
+  <div class="stats-band">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="50000">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">Patients Screened</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="98">0</span><span class="stat-plus">%</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="120">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">Cardiologists</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num counter" data-target="15">0</span><span class="stat-plus">yr</span>
+        <span class="stat-label">Of Excellence</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-head">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">World-Class <em>Cardiac Services</em></h2>
+        <p class="section-desc">From AI-powered risk screening to complex surgical interventions — NovaCare covers every dimension of heart health.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card sc-featured scroll-reveal">
+          <div class="sc-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="url(#s1)"/><path d="M24 36C24 36 10 26 10 17C10 12 13.5 9 18 9C21 9 23.5 10.8 24 13C24.5 10.8 27 9 30 9C34.5 9 38 12 38 17C38 26 24 36 24 36Z" fill="white"/><defs><linearGradient id="s1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1a6bff"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs></svg>
+          </div>
+          <h3>AI Heart Risk Assessment</h3>
+          <p>ML-powered analysis of 13 clinical parameters. Get your cardiovascular risk score in under 2 seconds with personalized recommendations.</p>
+          <a href="#heart-check" class="sc-link">Try Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <div class="sc-badge">Featured</div>
+        </div>
+        <div class="service-card scroll-reveal" style="--delay:0.1s">
+          <div class="sc-icon sc-icon-outline">📊</div>
+          <h3>ECG Monitoring</h3>
+          <p>Continuous cardiac rhythm monitoring with real-time anomaly detection and automated physician alerts for arrhythmias.</p>
+          <a href="#" class="sc-link">Learn More <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="service-card scroll-reveal" style="--delay:0.2s">
+          <div class="sc-icon sc-icon-outline">🔬</div>
+          <h3>Advanced Lab Diagnostics</h3>
+          <p>Comprehensive blood panel including cholesterol, troponin, BNP, and inflammatory markers with AI-assisted interpretation.</p>
+          <a href="#" class="sc-link">Learn More <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="service-card scroll-reveal" style="--delay:0.3s">
+          <div class="sc-icon sc-icon-outline">🏥</div>
+          <h3>Cardiac Surgery</h3>
+          <p>State-of-the-art procedures including bypass surgery, valve repair, and minimally invasive robotic-assisted operations.</p>
+          <a href="#" class="sc-link">Learn More <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="service-card scroll-reveal" style="--delay:0.4s">
+          <div class="sc-icon sc-icon-outline">💊</div>
+          <h3>Medication Management</h3>
+          <p>Personalized pharmacological plans with drug interaction analysis and automated refill reminders via our patient portal.</p>
+          <a href="#" class="sc-link">Learn More <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="service-card scroll-reveal" style="--delay:0.5s">
+          <div class="sc-icon sc-icon-outline">📱</div>
+          <h3>Telehealth Consultations</h3>
+          <p>Connect with our cardiologists from home. HD video consultations with digital prescription and report sharing.</p>
+          <a href="#" class="sc-link">Book Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DOCTORS ─────────────────────────────────────── -->
+  <section class="doctors" id="doctors">
+    <div class="section-container">
+      <div class="section-head">
+        <span class="section-tag">Expert Team</span>
+        <h2 class="section-title">Meet Our <em>Cardiologists</em></h2>
+        <p class="section-desc">Board-certified specialists with decades of combined experience in interventional and preventive cardiology.</p>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card scroll-reveal">
+          <div class="doctor-img" style="background: linear-gradient(135deg,#dbeafe,#bfdbfe)">
+            <div class="doc-avatar">👨‍⚕️</div>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Arjun Mehta</h3>
+            <span class="doc-specialty">Interventional Cardiologist</span>
+            <div class="doc-stats">
+              <span>20yr exp.</span>
+              <span class="dot">·</span>
+              <span>⭐ 4.9</span>
+              <span class="dot">·</span>
+              <span>2.4k patients</span>
+            </div>
+            <a href="#" class="btn-book">Book Appointment</a>
+          </div>
+        </div>
+        <div class="doctor-card scroll-reveal" style="--delay:0.15s">
+          <div class="doctor-img" style="background: linear-gradient(135deg,#dcfce7,#bbf7d0)">
+            <div class="doc-avatar">👩‍⚕️</div>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Priya Nair</h3>
+            <span class="doc-specialty">Preventive Cardiologist</span>
+            <div class="doc-stats">
+              <span>15yr exp.</span>
+              <span class="dot">·</span>
+              <span>⭐ 4.8</span>
+              <span class="dot">·</span>
+              <span>1.8k patients</span>
+            </div>
+            <a href="#" class="btn-book">Book Appointment</a>
+          </div>
+        </div>
+        <div class="doctor-card scroll-reveal" style="--delay:0.3s">
+          <div class="doctor-img" style="background: linear-gradient(135deg,#fef3c7,#fde68a)">
+            <div class="doc-avatar">👨‍⚕️</div>
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Vikram Rao</h3>
+            <span class="doc-specialty">Cardiac Electrophysiologist</span>
+            <div class="doc-stats">
+              <span>18yr exp.</span>
+              <span class="dot">·</span>
+              <span>⭐ 4.9</span>
+              <span class="dot">·</span>
+              <span>2.1k patients</span>
+            </div>
+            <a href="#" class="btn-book">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HEART HEALTH CHECKER ────────────────────────── -->
+  <section class="heart-checker" id="heart-check">
+    <div class="checker-bg">
+      <div class="cb-blob cb-blob-1"></div>
+      <div class="cb-blob cb-blob-2"></div>
+    </div>
+    <div class="section-container">
+      <div class="section-head">
+        <span class="section-tag">AI Risk Tool</span>
+        <h2 class="section-title">Check Your <em>Heart Health</em></h2>
+        <p class="section-desc">Enter your clinical data. Our Voting Ensemble ML model returns your personalized cardiovascular risk score instantly.</p>
+      </div>
+
+      <div class="checker-layout">
+        <!-- Info Panel -->
+        <div class="checker-info scroll-reveal">
+          <div class="info-card">
+            <h3>How It Works</h3>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h4>Enter Clinical Data</h4>
+                  <p>Fill in 13 validated cardiovascular biomarkers using our intuitive form.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h4>AI Analysis</h4>
+                  <p>Our Voting Ensemble (GB + RF + LR) processes your data through trained models.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h4>Get Your Report</h4>
+                  <p>Receive a risk percentage, factor breakdown, and personalized recommendations.</p>
+                </div>
+              </div>
+            </div>
+            <div class="model-pills">
+              <span class="pill">🧠 Gradient Boosting</span>
+              <span class="pill">🌳 Random Forest</span>
+              <span class="pill">📈 Logistic Regression</span>
+              <span class="pill">🗳 Voting Ensemble</span>
+            </div>
+          </div>
+          <div class="disclaimer-box">
+            ⚠️ <strong>Disclaimer:</strong> For educational use only. Not a substitute for professional medical advice. Always consult a qualified cardiologist.
+          </div>
+        </div>
+
+        <!-- Form Panel -->
+        <div class="form-panel scroll-reveal" style="--delay:0.2s">
+          <form class="heart-form" id="heartForm" novalidate>
+            <div class="form-progress">
+              <div class="fp-bar" id="fpBar" style="width:0%"></div>
+            </div>
+
+            <!-- Demographics -->
+            <div class="fg-title">
+              <span class="fg-icon">👤</span> Demographics
+            </div>
+            <div class="form-grid g2">
+              <div class="fg">
+                <label>Age <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">20 – 80 years</span>
+                    <span class="range-display" id="age-v">52</span>
+                  </div>
+                  <input type="range" id="age" name="age" min="20" max="80" value="52" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>Sex <span class="req">*</span></label>
+                <div class="radio-pills">
+                  <label class="rp"><input type="radio" name="sex" value="0"/> <span>♀ Female</span></label>
+                  <label class="rp"><input type="radio" name="sex" value="1" checked/> <span>♂ Male</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cardiac Symptoms -->
+            <div class="fg-title">
+              <span class="fg-icon">🫀</span> Cardiac Symptoms
+            </div>
+            <div class="form-grid g2">
+              <div class="fg span2">
+                <label>Chest Pain Type <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="cp" name="cp">
+                    <option value="0">0 — Typical Angina</option>
+                    <option value="1">1 — Atypical Angina</option>
+                    <option value="2" selected>2 — Non-anginal Pain</option>
+                    <option value="3">3 — Asymptomatic</option>
+                  </select>
+                  <svg class="sel-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 6 5-6" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Max Heart Rate (bpm) <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">60 – 210</span>
+                    <span class="range-display" id="thalach-v">150</span>
+                  </div>
+                  <input type="range" id="thalach" name="thalach" min="60" max="210" value="150" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>Exercise Angina <span class="req">*</span></label>
+                <div class="radio-pills">
+                  <label class="rp"><input type="radio" name="exang" value="0" checked/> <span>No</span></label>
+                  <label class="rp"><input type="radio" name="exang" value="1"/> <span>Yes</span></label>
+                </div>
+              </div>
+              <div class="fg">
+                <label>ST Depression (oldpeak) <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">0.0 – 6.5</span>
+                    <span class="range-display" id="oldpeak-v">1.0</span>
+                  </div>
+                  <input type="range" id="oldpeak" name="oldpeak" min="0" max="65" value="10" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>ST Slope <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="slope" name="slope">
+                    <option value="0">0 — Upsloping</option>
+                    <option value="1" selected>1 — Flat</option>
+                    <option value="2">2 — Downsloping</option>
+                  </select>
+                  <svg class="sel-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 6 5-6" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vitals & Labs -->
+            <div class="fg-title">
+              <span class="fg-icon">🩺</span> Vitals & Labs
+            </div>
+            <div class="form-grid g3">
+              <div class="fg">
+                <label>Resting BP (mmHg) <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">80 – 200</span>
+                    <span class="range-display" id="trestbps-v">130</span>
+                  </div>
+                  <input type="range" id="trestbps" name="trestbps" min="80" max="200" value="130" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>Cholesterol (mg/dL) <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">100 – 600</span>
+                    <span class="range-display" id="chol-v">240</span>
+                  </div>
+                  <input type="range" id="chol" name="chol" min="100" max="600" value="240" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>Fasting Blood Sugar &gt;120 <span class="req">*</span></label>
+                <div class="radio-pills">
+                  <label class="rp"><input type="radio" name="fbs" value="0" checked/> <span>No</span></label>
+                  <label class="rp"><input type="radio" name="fbs" value="1"/> <span>Yes</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnostic Tests -->
+            <div class="fg-title">
+              <span class="fg-icon">🔬</span> Diagnostic Tests
+            </div>
+            <div class="form-grid g3">
+              <div class="fg">
+                <label>Resting ECG <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="restecg" name="restecg">
+                    <option value="0">0 — Normal</option>
+                    <option value="1" selected>1 — ST-T Abnormality</option>
+                    <option value="2">2 — LV Hypertrophy</option>
+                  </select>
+                  <svg class="sel-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 6 5-6" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Major Vessels (0–3) <span class="req">*</span></label>
+                <div class="range-wrap">
+                  <div class="range-top">
+                    <span class="range-hint">0 – 3</span>
+                    <span class="range-display" id="ca-v">0</span>
+                  </div>
+                  <input type="range" id="ca" name="ca" min="0" max="3" value="0" class="slider" />
+                </div>
+              </div>
+              <div class="fg">
+                <label>Thalassemia Type <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="thal" name="thal">
+                    <option value="1">1 — Normal</option>
+                    <option value="2" selected>2 — Fixed Defect</option>
+                    <option value="3">3 — Reversible Defect</option>
+                  </select>
+                  <svg class="sel-arrow" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 6 5-6" stroke="#1a6bff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="form-submit" id="submitBtn">
+              <span id="btn-content">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 14.5 3 8.5C3 5.5 5.5 3 8.5 3C10.24 3 11.81 3.89 12 5C12.19 3.89 13.76 3 15.5 3C18.5 3 21 5.5 21 8.5C21 14.5 12 21 12 21Z" fill="currentColor"/></svg>
+                Analyze My Heart Risk
+              </span>
+              <div class="btn-loader" id="btnLoader" style="display:none">
+                <div class="spin-ring"></div>
+                Analyzing…
+              </div>
+            </button>
+          </form>
+
+          <!-- Result -->
+          <div class="result-box" id="resultBox" style="display:none">
+            <div class="rb-header" id="rbHeader">
+              <div class="rb-left">
+                <div class="rb-emoji" id="rbEmoji">💚</div>
+                <div>
+                  <div class="rb-label" id="rbLabel">Low Risk</div>
+                  <div class="rb-sub">Cardiovascular Assessment</div>
+                </div>
+              </div>
+              <div class="rb-pct" id="rbPct">0%</div>
+            </div>
+            <!-- Gauge -->
+            <div class="gauge-wrap">
+              <canvas id="gaugeCanvas" width="300" height="160"></canvas>
+              <div class="gauge-center">
+                <span class="gauge-val" id="gaugeVal">0%</span>
+                <span class="gauge-lbl">Risk Score</span>
+              </div>
+            </div>
+            <!-- Risk bar -->
+            <div class="rb-bar-track">
+              <div class="rb-bar-fill" id="rbBar" style="width:0%"></div>
+              <div class="rb-bar-labels">
+                <span>Low</span><span>Moderate</span><span>High</span>
+              </div>
+            </div>
+            <!-- Factors + Advice -->
+            <div class="rb-body">
+              <div class="rb-block">
+                <h4>⚠ Risk Factors</h4>
+                <div id="rfContainer"></div>
+              </div>
+              <div class="rb-block">
+                <h4>💊 Recommendations</h4>
+                <div id="adviceContainer"></div>
+              </div>
+            </div>
+            <button class="btn-recheck" onclick="document.getElementById('heartForm').style.display='block';document.getElementById('resultBox').style.display='none';">
+              ↩ Check Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-head">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">We're Here <em>For You</em></h2>
+        <p class="section-desc">Have questions about your results? Our cardiologists are available around the clock.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card scroll-reveal">
+          <div class="cc-icon" style="background:#EFF6FF;color:#1a6bff">📞</div>
+          <h3>Emergency Hotline</h3>
+          <p>1-800-NOVACARE</p>
+          <span class="cc-tag">24/7 Available</span>
+        </div>
+        <div class="contact-card scroll-reveal" style="--delay:0.1s">
+          <div class="cc-icon" style="background:#F0FDF4;color:#16a34a">✉️</div>
+          <h3>Email Us</h3>
+          <p>care@novacare.ai</p>
+          <span class="cc-tag">Reply in 2 hours</span>
+        </div>
+        <div class="contact-card scroll-reveal" style="--delay:0.2s">
+          <div class="cc-icon" style="background:#FFF7ED;color:#ea580c">📍</div>
+          <h3>Visit Us</h3>
+          <p>Sector 62, Noida, UP</p>
+          <span class="cc-tag">Open 8am – 10pm</span>
+        </div>
+        <div class="contact-card scroll-reveal" style="--delay:0.3s">
+          <div class="cc-icon" style="background:#FDF4FF;color:#9333ea">💬</div>
+          <h3>Live Chat</h3>
+          <p>Chat with AI Assistant</p>
+          <span class="cc-tag">Instant Response</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem">
+          <div class="logo-icon"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="url(#lf1)"/><path d="M20 32C20 32 6 22 6 13C6 9 9.5 6 13.5 6C16.5 6 19 7.8 20 10C21 7.8 23.5 6 26.5 6C30.5 6 34 9 34 13C34 22 20 32 20 32Z" fill="white"/><defs><linearGradient id="lf1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#1a6bff"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs></svg></div>
+          <span class="logo-text">Nova<strong>Care</strong></span>
+        </div>
+        <p>AI-powered cardiology for a healthier tomorrow.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-group"><h4>Services</h4><a href="#">Heart Risk AI</a><a href="#">ECG Monitoring</a><a href="#">Lab Diagnostics</a></div>
+        <div class="fl-group"><h4>Hospital</h4><a href="#">About Us</a><a href="#">Our Doctors</a><a href="#">Contact</a></div>
+        <div class="fl-group"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NovaCare Hospital. Built with ❤ using FastAPI + Vanilla JS.</span>
+      <span>Medical Disclaimer: Educational use only.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
